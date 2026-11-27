@@ -4,7 +4,6 @@ A lightweight Windows tool written in C that makes Steam count playtime for your
 
 <img width="1101" height="637" alt="steam hour idler" src="https://github.com/user-attachments/assets/0434ff3a-eb3f-422f-bbe5-999902c5eaef" />
 
-
 ## How it works
 
 For every App ID in `games.txt`, the program starts a tiny hidden helper process. That process loads the official Steamworks library (`steam_api64.dll`) and initialises it with the game's App ID, so Steam shows you as "playing" that game. Each helper uses about 3–5 MB of RAM and 0% CPU. While the idler runs, Windows won't go to sleep.
@@ -32,13 +31,31 @@ For every App ID in `games.txt`, the program starts a tiny hidden helper process
 - Windows may show a SmartScreen warning because the exe isn't signed. Click "More info" → "Run anyway", or build it yourself from the source.
 - Valve generally tolerates idlers, but use it at your own risk.
 
+## Project structure
+
+```
+├── Makefile
+├── games.txt          Example list of App IDs
+└── src/
+    ├── idler.h        Shared definitions
+    ├── main.c         Main process: starts, checks and restarts the helpers
+    ├── child.c        Hidden helper process for one game
+    ├── steam.c        Finds Steam, its library folders and steam_api64.dll
+    ├── games.c        Reads the App IDs from games.txt or the command line
+    └── util.c         Shared globals and log time stamps
+```
+
+The same exe plays both roles: started normally it's the main process, and started with `--child <AppID>` it's the helper for one game.
+
 ## Build from source
 
-With MinGW-w64:
+You need [MinGW-w64](https://www.mingw-w64.org/) (on Windows, for example through [MSYS2](https://www.msys2.org/)). Then run:
 
 ```
-x86_64-w64-mingw32-gcc -O2 -s -o SteamHourIdler.exe src/idler.c -lshlwapi
+make
 ```
+
+It compiles without warnings using `-Wall -Wextra`.
 
 ## Built with
 
@@ -51,3 +68,4 @@ x86_64-w64-mingw32-gcc -O2 -s -o SteamHourIdler.exe src/idler.c -lshlwapi
 - Loading a DLL at runtime and calling its functions
 - Managing multiple child processes
 - Reading Steam's library folders from its config files
+- Splitting a C program into modules with a shared header and a Makefile
