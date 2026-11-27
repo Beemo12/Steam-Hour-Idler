@@ -2,6 +2,9 @@
 
 A lightweight Windows tool written in C that makes Steam count playtime for your games without actually running them. It uses the Steam client that is already open and logged in, so you never enter a username or password.
 
+<img width="1101" height="637" alt="steam hour idler" src="https://github.com/user-attachments/assets/0434ff3a-eb3f-422f-bbe5-999902c5eaef" />
+
+
 ## How it works
 
 For every App ID in `games.txt`, the program starts a tiny hidden helper process. That process loads the official Steamworks library (`steam_api64.dll`) and initialises it with the game's App ID, so Steam shows you as "playing" that game. Each helper uses about 3–5 MB of RAM and 0% CPU. While the idler runs, Windows won't go to sleep.
