@@ -1,0 +1,9 @@
+# Een Steam App ID per regel (max 32).
+# Het nummer staat in de winkellink: store.steampowered.com/app/730/  ->  730
+223710
+400800
+232770
+230410
+284160
+341940
+43110
