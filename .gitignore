@@ -1,0 +1,5 @@
+# Build output (upload the exe to GitHub Releases instead)
+*.exe
+# Valve's Steamworks library: not ours to share, the program finds it automatically
+*.dll
+steam_appid.txt
